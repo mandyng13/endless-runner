@@ -8,7 +8,7 @@ public class MainMenuManager : MonoBehaviour
 
     void Start()
     {
-        FindFirstObjectByType<MusicManager>().PlayMenuMusic();
+        PlayerPrefs.Save();
 
         int highscore = PlayerPrefs.GetInt("Highscore", 0);
 
@@ -16,10 +16,13 @@ public class MainMenuManager : MonoBehaviour
         {
             highscoreText.text = "Highscore: " + highscore;
         }
+
+        FindFirstObjectByType<MusicManager>().PlayMenuMusic();
     }
     
     public void PlayGame()
     {
+        Time.timeScale = 1f;
         SceneManager.LoadScene("Main");
     }
 
